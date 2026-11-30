@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informasi Hasil Nilai — Try Out TKA SD Gama'88</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-deep: #074720;
+      --green-mid: #15803d;
+      --green-bright: #22c55e;
+      --gold-dark: #92400e;
+      --gold-mid: #ca8a04;
+      --gold-bright: #eab308;
+
+      --bg-base: #e7f3e9;
+      --text-main: #082414;
+      --text-muted: #3b5747;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --frame-bg: rgba(255, 255, 255, 0.72);
+      --card-bg: rgba(255, 255, 255, 0.84);
+      --input-bg: rgba(255, 255, 255, 0.95);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --rim-highlight: rgba(255, 255, 255, 0.98);
+      --shadow-soft: 0 16px 38px rgba(7, 71, 32, 0.11);
+      --tint-yellow: rgba(254, 249, 195, 0.78);
+      --tint-green: rgba(220, 252, 231, 0.76);
+      --accent-green-text: #15803d;
+      --accent-gold-text: #92400e;
+      --spring-ease: cubic-bezier(0.32, 1.28, 0.45, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-base: #06120c;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --topbar-bg: rgba(10, 26, 18, 0.96);
+      --frame-bg: rgba(13, 32, 22, 0.82);
+      --card-bg: rgba(18, 43, 30, 0.88);
+      --input-bg: rgba(8, 22, 15, 0.92);
+      --glass-border: rgba(187, 247, 208, 0.28);
+      --rim-highlight: rgba(255, 255, 255, 0.18);
+      --shadow-soft: 0 20px 46px rgba(0, 0, 0, 0.55);
+      --tint-yellow: rgba(113, 63, 18, 0.52);
+      --tint-green: rgba(20, 83, 45, 0.56);
+      --accent-green-text: #86efac;
+      --accent-gold-text: #fde047;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Arial Rounded MT Bold', 'Nunito', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      padding-bottom: 68px;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    html[data-theme="dark"] .liquid-backdrop {
+      background:
+        radial-gradient(circle at 8% 12%, rgba(21, 128, 61, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 92% 18%, rgba(161, 98, 7, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 80% 85%, rgba(6, 78, 59, 0.26) 0%, transparent 50%),
+        linear-gradient(155deg, #050f0a 0%, #0a1b12 55%, #121a0b 100%);
+    }
+
+    .liquid-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(74, 222, 128, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 92% 18%, rgba(253, 224, 71, 0.32) 0%, transparent 48%),
+        radial-gradient(circle at 80% 85%, rgba(254, 240, 138, 0.28) 0%, transparent 50%),
+        linear-gradient(155deg, #dcf2e3 0%, #eff7ee 52%, #fbf5dc 100%);
+    }
+
+    .liquid-blob {
+      position: absolute;
+      border-radius: 46% 54% 62% 38% / 44% 48% 52% 56%;
+      filter: blur(54px);
+      opacity: 0.62;
+      animation: morphLiquid 16s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 320px; height: 320px; background: #22c55e; top: -60px; left: -60px; }
+    .blob-2 { width: 290px; height: 290px; background: #facc15; top: 140px; right: -75px; animation-delay: -5s; }
+    .blob-3 { width: 330px; height: 330px; background: #10b981; bottom: -80px; left: 12%; animation-delay: -10s; }
+
+    @keyframes morphLiquid {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(22px, 28px) scale(1.07); }
+    }
+
+    .page-shell {
+      max-width: 520px;
+      margin: 12px auto 18px;
+      padding: 0 12px;
+    }
+
+    .main-frame {
+      width: 100%;
+      background: var(--frame-bg);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 28px;
+      overflow: clip;
+      box-shadow: var(--shadow-soft), inset 0 1.5px 1px var(--rim-highlight);
+    }
+
+    .card-sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      width: 100%;
+      min-height: 54px;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1.5px solid var(--glass-border);
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 6px 18px rgba(7, 71, 32, 0.08);
+    }
+
+    .brand-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+    }
+
+    .brand-logo-img {
+      height: 36px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--accent-green-text);
+    }
+
+    .theme-switch-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(220, 252, 231, 0.72);
+      border: 1.5px solid #22c55e;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    html[data-theme="dark"] .theme-switch-pill {
+      background: rgba(20, 83, 45, 0.65);
+      border-color: #4ade80;
+    }
+
+    .switch-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    html[data-theme="dark"] .switch-icon-btn {
+      color: #cbd5e1;
+    }
+
+    .switch-icon-btn.active {
+      background: #facc15;
+      color: #082414;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .banner-hero {
+      background: linear-gradient(135deg, #0b5d2a 0%, #16803d 55%, #b48a12 100%);
+      padding: 22px 18px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .banner-hero h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .banner-hero p {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fef9c3;
+      letter-spacing: 0.3px;
+    }
+
+    .content-body {
+      padding: 18px;
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-soft), inset 0 1px 1px var(--rim-highlight);
+    }
+
+    .section-head-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .head-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(220, 252, 231, 0.9);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #15803d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    html[data-theme="dark"] .head-icon-box {
+      background: rgba(22, 101, 52, 0.55);
+      border-color: rgba(74, 222, 128, 0.45);
+      color: #86efac;
+    }
+
+    .section-head-row h2 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      color: var(--text-main);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 7px;
+    }
+
+    .field-label svg {
+      color: var(--accent-green-text);
+      flex-shrink: 0;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      background: var(--input-bg);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+    }
+
+    .search-results-box {
+      margin-top: 8px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(34, 197, 94, 0.35);
+      background: var(--input-bg);
+      max-height: 220px;
+      overflow-y: auto;
+      box-shadow: 0 10px 24px rgba(7, 71, 32, 0.12);
+    }
+
+    .search-item-btn {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      background: transparent;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--text-main);
+      transition: background-color 0.16s ease;
+    }
+
+    .search-item-btn:last-child {
+      border-bottom: none;
+    }
+
+    .search-item-btn:hover,
+    .search-item-btn.selected {
+      background: rgba(34, 197, 94, 0.18);
+    }
+
+    .search-item-name {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .search-item-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .search-empty-note {
+      padding: 11px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .btn-cek-utama {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, #86efac 0%, #fde047 100%);
+      color: #064e22;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.18);
+      transition: transform 0.2s var(--spring-ease), opacity 0.2s ease;
+    }
+
+    .btn-cek-utama:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-cek-utama:not(:disabled):active {
+      transform: scale(0.98);
+    }
+
+    .promo-bottom-section {
+      margin-top: 14px;
+      margin-bottom: 12px;
+    }
+
+    .promo-bottom-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .promo-bottom-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: var(--accent-green-text);
+      text-transform: uppercase;
+    }
+
+    .inline-poster-frame {
+      background: #0d5c2a;
+      border: 2px solid #eab308;
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .inline-slides-viewport {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #0b2e18;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+    }
+
+    .inline-slides-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.4s ease;
+    }
+
+    .inline-slide-item {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: block;
+      text-decoration: none;
+    }
+
+    .inline-slide-poster {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .inline-poster-placeholder {
+      width: 100%;
+      height: 100%;
+      padding: 22px 16px;
+      color: #ffffff;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .box-yellow {
+      background: var(--tint-yellow);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .box-green {
+      background: var(--tint-green);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .badge-yellow { background: rgba(253, 224, 71, 0.85); color: #713f12; }
+    .badge-green { background: rgba(220, 252, 231, 0.90); color: #14532d; }
+    .badge-red { background: rgba(254, 226, 226, 0.92); color: #991b1b; }
+
+    html[data-theme="dark"] .badge-yellow { background: rgba(234, 179, 8, 0.24); color: #fef08a; }
+    html[data-theme="dark"] .badge-green { background: rgba(34, 197, 94, 0.24); color: #bbf7d0; }
+    html[data-theme="dark"] .badge-red { background: rgba(239, 68, 68, 0.25); color: #fecaca; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .score-mini {
+      background: var(--input-bg);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .score-mini span { display: block; font-size: 10.5px; color: var(--text-muted); margin-bottom: 2px; }
+    .score-mini strong { font-size: 19px; font-weight: 900; color: var(--text-main); }
+
+    .result-main-card {
+      background: linear-gradient(135deg, #0b5d2a 0%, #15803d 56%, #b48a12 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 26px rgba(11, 93, 42, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .result-top-meta {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .result-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fef9c3;
+      color: #14532d;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .rank-spotlight-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(254, 240, 138, 0.65);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rank-spotlight-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rank-trophy-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(254, 240, 138, 0.22);
+      border: 1px solid rgba(254, 240, 138, 0.6);
+      color: #fef08a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rank-spotlight-label {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      color: #fef08a;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .rank-spotlight-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #dcfce7;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .rank-spotlight-number {
+      font-size: 38px;
+      line-height: 1;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .result-student-name {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .result-student-school {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fef9c3;
+      text-transform: uppercase;
+    }
+
+    .detail-block-green {
+      background: var(--tint-green);
+      border: 1px solid rgba(34, 197, 94, 0.38);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-block-yellow {
+      background: var(--tint-yellow);
+      border: 1px solid rgba(234, 179, 8, 0.42);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; color: var(--text-main); }
+    th, td { padding: 8px 6px; text-align: center; border-bottom: 1px solid rgba(148, 163, 184, 0.24); }
+    th:first-child, td:first-child { text-align: left; }
+    .col-green { background: rgba(34, 197, 94, 0.22); font-weight: 800; }
+    .col-yellow { background: rgba(234, 179, 8, 0.22); font-weight: 800; }
+
+    .subj-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .subj-title { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 900; color: var(--text-main); }
+    .subj-score { font-size: 25px; font-weight: 900; margin: 4px 0 8px; color: var(--text-main); }
+    .subj-score span { font-size: 12px; color: var(--text-muted); }
+
+    .progress-track {
+      height: 9px;
+      background: var(--input-bg);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0 10px;
+    }
+    .progress-fill { height: 100%; border-radius: 999px; }
+
+    .diff-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.35);
+      font-size: 11px;
+    }
+
+    .btn-gold, .btn-soft, .btn-green {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 9px;
+      border: 1.5px solid var(--glass-border);
+    }
+    .btn-gold { background: linear-gradient(135deg, #ca8a04, #eab308); color: #ffffff; }
+    .btn-soft { background: var(--input-bg); color: var(--text-main); }
+    .btn-green { background: linear-gradient(135deg, #074720, #15803d); color: #ffffff; margin-bottom: 0; }
+
+    .card-sticky-footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 60;
+      width: 100%;
+      min-height: 54px;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-top: 1.5px solid var(--glass-border);
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0 -6px 18px rgba(7, 71, 32, 0.08);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .info-pill-tag {
+      background: rgba(220, 252, 231, 0.9);
+      color: #15803d;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 10px;
+      padding: 4px 10px;
+      margin-right: 12px;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    html[data-theme="dark"] .info-pill-tag {
+      background: rgba(22, 101, 52, 0.55);
+      border-color: rgba(74, 222, 128, 0.45);
+      color: #86efac;
+    }
+
+    .marquee-box {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: scrollMarquee 24s linear infinite;
+    }
+    .marquee-item {
+      white-space: nowrap;
+      padding-right: 60px;
+    }
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .copyright-footer {
+      text-align: center;
+      padding: 14px 12px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .wa-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 68px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(21, 128, 61, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      z-index: 70;
+    }
+
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 36, 20, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .poster-modal-wrapper {
+      position: relative;
+      width: min(380px, 92vw);
+    }
+
+    .poster-close-top {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #15803d;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .poster-frame-card {
+      background: #0d5c2a;
+      border: 2px solid #eab308;
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .slides-viewport {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #0b2e18;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 70vh;
+    }
+
+    .slides-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.4s ease;
+    }
+
+    .slide-item {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: block;
+      text-decoration: none;
+    }
+
+    .slide-poster {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.62);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 20;
+    }
+    .slide-prev { left: 8px; }
+    .slide-next { right: 8px; }
+
+    .poster-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 0 2px;
+    }
+
+    .dots-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 18px;
+      background: #facc15;
+    }
+
+    .btn-tutup-info {
+      background: #facc15;
+      color: #14532d;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cert-modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--frame-bg);
+      backdrop-filter: blur(26px) saturate(190%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 26px;
+      overflow: hidden;
+      position: relative;
+      padding: 16px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .liquid-backdrop, .card-sticky-header, .card-sticky-footer, .promo-bottom-section, .no-print, .popup-overlay, .wa-fab { display: none !important; }
+      .page-shell { max-width: 100%; padding: 0; margin: 0; }
+      .main-frame { max-width: 100%; margin: 0; background: #fff !important; box-shadow: none !important; border: 1px solid #0b5d2a !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="liquid-backdrop" aria-hidden="true">
+    <div class="liquid-blob blob-1"></div>
+    <div class="liquid-blob blob-2"></div>
+    <div class="liquid-blob blob-3"></div>
+  </div>
+
+  <!-- MODAL POPUP IKLAN MULTI-SLIDE -->
+  <div id="promoModal" class="popup-overlay hidden" onmouseenter="pauseAutoSlide()" onmouseleave="resumeAutoSlide()">
+    <div class="poster-modal-wrapper">
+      <button class="poster-close-top" type="button" onclick="closePromo()" aria-label="Tutup Popup">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="poster-frame-card">
+        <div class="slides-viewport" id="slidesViewport">
+          <button class="slide-arrow slide-prev" type="button" onclick="moveSlide(-1)" aria-label="Slide Sebelumnya">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button class="slide-arrow slide-next" type="button" onclick="moveSlide(1)" aria-label="Slide Berikutnya">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+          <div class="slides-track" id="slidesTrack"></div>
+        </div>
+
+        <div class="poster-bottom-bar">
+          <div class="dots-row" id="dotsRow"></div>
+          <button class="btn-tutup-info" type="button" onclick="closePromo()">Tutup Info</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SERTIFIKAT HD -->
+  <div id="certModal" class="popup-overlay hidden">
+    <div class="cert-modal-card">
+      <button class="poster-close-top" style="top:10px;right:10px;" type="button" onclick="closeCertModal()" aria-label="Tutup Sertifikat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="field-label" style="margin-bottom:10px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="8" r="6"></circle>
+          <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+        </svg>
+        <span>Pratinjau Sertifikat Hasil Try Out</span>
+      </div>
+      <img id="certPreviewImg" src="" alt="Preview Sertifikat" style="width:100%;border-radius:14px;display:block;margin-bottom:12px;">
+      <a id="certDownloadLink" class="btn-gold" style="text-decoration:none;" download="Sertifikat_TryOut.png">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Unduh Sertifikat (PNG)</span>
+      </a>
+      <button class="btn-soft" style="margin-bottom:0;" type="button" onclick="closeCertModal()">Tutup Pratinjau</button>
+    </div>
+  </div>
+
+  <canvas id="certCanvas" width="1600" height="1131" style="display:none;"></canvas>
+
+  <div class="page-shell">
+    <main class="main-frame">
+      <header class="card-sticky-header">
+        <div class="brand-header-left">
+          <img id="topBrandLogo" class="brand-logo-img" src="https://i.ibb.co.com/YYbR4rs/logo-hijau.png" alt="Logo GAMA'88" onerror="this.style.display='none';document.getElementById('topBrandFallback').classList.remove('hidden');">
+          <div id="topBrandFallback" class="brand-fallback-badge hidden">
+            <span class="head-icon-box" style="width:30px;height:30px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </span>
+            <span>GAMA'88</span>
+          </div>
+        </div>
+
+        <div class="theme-switch-pill" role="group" aria-label="Mode Tema">
+          <button id="btnModeLight" class="switch-icon-btn active" type="button" onclick="setThemeMode('light')" title="Light Mode">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+          <button id="btnModeDark" class="switch-icon-btn" type="button" onclick="setThemeMode('dark')" title="Dark Mode">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="banner-hero">
+        <h1>INFORMASI HASIL NILAI</h1>
+        <p>TRY OUT TKA SD BERSAMA GAMA'88</p>
+      </div>
+
+      <div class="content-body">
+        <section id="searchCardSection" class="section-card no-print">
+          <div class="section-head-row">
+            <div class="head-icon-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+                <path d="M9 14l2 2 4-4"></path>
+              </svg>
+            </div>
+            <h2>CARI HASIL NILAI TRY OUT TKA</h2>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="eventSelect">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>KEGIATAN TRY OUT</span>
+            </label>
+            <select id="eventSelect" onchange="handleEventChange()">
+              <option value="">Pilih Kegiatan</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="nameSearchInput">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>CARI NAMA SISWA</span>
+            </label>
+            <input
+              id="nameSearchInput"
+              type="text"
+              placeholder="Ketik nama siswa..."
+              oninput="handleNameSearchInput()"
+              autocomplete="off"
+              disabled
+            >
+            <div id="nameSearchResults" class="search-results-box hidden"></div>
+          </div>
+
+          <button id="btnCekNilai" class="btn-cek-utama" type="button" onclick="handleCekButtonClick()" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span>CEK NILAI TO TKA</span>
+          </button>
+        </section>
+
+        <div id="overviewSection">
+          <div class="box-yellow">
+            <span class="badge badge-yellow">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Acuan Pembanding</span>
+            </span>
+            <div style="font-size:12.5px;font-weight:900;margin-top:6px;">NILAI ACUAN KEGIATAN</div>
+            <div class="grid-2">
+              <div class="score-mini"><span>Bahasa Indonesia</span><strong id="acuanIndo">-</strong></div>
+              <div class="score-mini"><span>Matematika</span><strong id="acuanMtk">-</strong></div>
+            </div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);">
+              Rata-rata acuan: <strong id="acuanAvg" style="color:var(--text-main);">-</strong> (Jumlah: <strong id="acuanSum" style="color:var(--text-main);">-</strong>)
+            </div>
+          </div>
+
+          <div class="box-green" style="margin-bottom:0;">
+            <span class="badge badge-green">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span id="eventCountBadge">0 Peserta Hadir</span>
+            </span>
+            <div style="font-size:12.5px;font-weight:900;margin-top:6px;" id="eventAvgTitle">RATA-RATA KEGIATAN</div>
+            <div class="grid-2">
+              <div class="score-mini"><span>Bahasa Indonesia</span><strong id="eventIndo">-</strong></div>
+              <div class="score-mini"><span>Matematika</span><strong id="eventMtk">-</strong></div>
+            </div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);" id="eventAvgFooter">
+              Pilih kegiatan untuk memuat data rata-rata.
+            </div>
+          </div>
+        </div>
+
+        <div id="resultSection" class="hidden">
+          <div class="result-main-card">
+            <div class="result-top-meta">
+              <span class="result-badge-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>Peserta Try Out TKA SD</span>
+              </span>
+            </div>
+
+            <div class="rank-spotlight-box">
+              <div class="rank-spotlight-left">
+                <div class="rank-trophy-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                    <path d="M4 22h16"></path>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="rank-spotlight-label">PERINGKAT PESERTA</span>
+                  <span class="rank-spotlight-sub" id="resRankSub">dari 0 Peserta Hadir</span>
+                </div>
+              </div>
+              <div class="rank-spotlight-number" id="resRank">#1</div>
+            </div>
+
+            <h2 class="result-student-name" id="resNama">-</h2>
+            <div class="result-student-school">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V7l7-4 7 4v14"></path>
+                <path d="M9 21v-6h6v6"></path>
+              </svg>
+              <span id="resSekolah">-</span>
+            </div>
+          </div>
+
+          <div class="detail-block-green">
+            <div class="head-icon-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <div>
+              <div style="font-size:10.5px;font-weight:900;color:var(--text-muted);letter-spacing:0.4px;">RINGKASAN CAPAIAN NILAI</div>
+              <div style="font-size:15px;font-weight:900;color:var(--accent-green-text);margin-top:2px;">
+                Rata-rata <span id="resRata">0,00</span> &bull; Jumlah <span id="resJumlah">0,00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block-yellow">
+            <div style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:900;color:var(--accent-gold-text);letter-spacing:0.4px;margin-bottom:4px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>POSISI TERHADAP ACUAN &amp; KEGIATAN</span>
+            </div>
+            <div id="resPositionTitle" style="font-size:16px;font-weight:900;color:var(--text-main);">
+              Peringkat #1 dari 0 Peserta Hadir
+            </div>
+            <div id="resPositionBadgeWrap" style="margin-top:6px;"></div>
+          </div>
+
+          <div class="section-card">
+            <div class="field-label" style="margin-bottom:8px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+              <span>TABEL PERBANDINGAN NILAI</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Mata Pelajaran</th>
+                  <th class="col-green">Peserta</th>
+                  <th>Event</th>
+                  <th class="col-yellow">Acuan</th>
+                </tr>
+              </thead>
+              <tbody id="comparisonTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="subjectCardsContainer"></div>
+
+          <div class="no-print" style="margin-top:12px;">
+            <button class="btn-gold" type="button" onclick="openCertificateModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+              <span>UNDUH SERTIFIKAT</span>
+            </button>
+          </div>
+
+          <div id="resultPromoSlot"></div>
+
+          <div class="no-print" style="margin-top:10px;">
+            <button class="btn-soft" type="button" onclick="resetToSearch()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>Cari Siswa Lain</span>
+            </button>
+            <button class="btn-green" type="button" onclick="window.print()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>Cetak / Simpan PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="promo-bottom-section" id="promoBottomSection" onmouseenter="pauseAutoSlide()" onmouseleave="resumeAutoSlide()">
+          <div class="promo-bottom-header">
+            <div class="promo-bottom-label">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M3 11l18-5v12L3 14v-3z"></path>
+                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+              </svg>
+              <span>INFORMASI &amp; PROMO</span>
+            </div>
+          </div>
+          <div class="inline-poster-frame">
+            <div class="inline-slides-viewport" id="inlineSlidesViewport">
+              <div class="inline-slides-track" id="inlineSlidesTrack">
+                <div class="inline-slide-item">
+                  <div class="inline-poster-placeholder">Memuat poster informasi...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="copyright-footer">
+          Copyright &copy; Divisi Marketing of Gama'88
+        </div>
+      </div>
+
+      <footer class="card-sticky-footer">
+        <span class="info-pill-tag">INFO</span>
+        <div class="marquee-box">
+          <div class="marquee-track" id="marqueeTrack">
+            <span class="marquee-item">Memuat informasi pengumuman...</span>
+            <span class="marquee-item">Memuat informasi pengumuman...</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <a class="wa-fab" href="https://wa.me/6285117476788" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3.1 28.9l6.56-1.61A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-2.04 0-4.04-.54-5.79-1.57l-.42-.25-3.89.95.97-3.79-.27-.44A10.74 10.74 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8 5.96 0 10.8 4.84 10.8 10.8 0 5.96-4.84 10.8-10.8 10.8zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.12-1.14 2.72 0 1.61 1.17 3.16 1.33 3.38.16.22 2.3 3.51 5.57 4.92.78.34 1.38.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.14-.3-.22-.62-.38z"></path>
+    </svg>
+  </a>
+
+  <script>
+    // GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT KAMU
+    const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbziAklbz0ajMmaAMxad0tdTyHGHIPmeaZz0BrJzubyI8TxnLbTpZQGsDtq7Gf7E8nAI/exec';
+
+    const DEFAULT_LOGO_URL = 'https://i.ibb.co.com/YYbR4rs/logo-hijau.png';
+    const ROUNDED_FONT_STACK = '"Arial Rounded MT Bold", "Nunito", Arial, sans-serif';
+
+    let globalConfig = null;
+    let currentAcuan = { indo: 0, mtk: 0, jumlah: 0, rataRata: 0 };
+    let currentEventData = null;
+    let selectedStudent = null;
+
+    let posterSlides = [];
+    let currentSlide = 0;
+    let touchStartX = 0;
+    let autoSlideTimer = null;
+    let isAutoPaused = false;
+
+    const AUTO_SLIDE_MS = 4000;
+
+    const fmt = (num) => Number(num || 0).toLocaleString('id-ID', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    async function apiRequest(paramsObj = {}) {
+      const url = new URL(API_BASE_URL);
+      Object.entries(paramsObj).forEach(([k, v]) => {
+        if (v !== undefined && v !== null && String(v) !== '') {
+          url.searchParams.set(k, String(v));
+        }
+      });
+      const res = await fetch(url.toString(), { method: 'GET', redirect: 'follow' });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      if (data && data.error) {
+        throw new Error(data.message || 'Gagal memuat data.');
+      }
+      return data;
+    }
+
+    function extractLogoUrl(raw) {
+      const val = String(raw || '').trim();
+      if (!val) return '';
+      const srcMatch = val.match(/src=["']([^"']+)["']/i);
+      if (srcMatch && srcMatch[1]) return srcMatch[1].trim();
+      if (/^https?:\/\//i.test(val)) return val;
+      return '';
+    }
+
+    function setThemeMode(mode) {
+      document.documentElement.setAttribute('data-theme', mode);
+      document.getElementById('btnModeLight').classList.toggle('active', mode === 'light');
+      document.getElementById('btnModeDark').classList.toggle('active', mode === 'dark');
+    }
+
+    function placePromoForResult(inResult) {
+      const promoSection = document.getElementById('promoBottomSection');
+      const resultSlot = document.getElementById('resultPromoSlot');
+      const contentBody = document.querySelector('.content-body');
+      if (!promoSection || !resultSlot || !contentBody) return;
+
+      if (inResult) {
+        if (promoSection.parentElement !== resultSlot) {
+          resultSlot.appendChild(promoSection);
+        }
+      } else {
+        if (promoSection.parentElement !== contentBody) {
+          contentBody.appendChild(promoSection);
+        }
+      }
+      requestAnimationFrame(updateSlideUI);
+    }
+
+    function openPromoPopup() {
+      if (!posterSlides.length) return;
+      currentSlide = 0;
+      document.getElementById('promoModal').classList.remove('hidden');
+      requestAnimationFrame(updateSlideUI);
+      startAutoSlide();
+    }
+
+    function renderPosters(posters) {
+      posterSlides = Array.isArray(posters) ? posters : [];
+      const modalTrack = document.getElementById('slidesTrack');
+      const inlineTrack = document.getElementById('inlineSlidesTrack');
+      const dotsRow = document.getElementById('dotsRow');
+
+      if (!posterSlides.length) {
+        inlineTrack.innerHTML = '<div class="inline-slide-item"><div class="inline-poster-placeholder">Belum ada poster aktif di tab POSTER_IKLAN.</div></div>';
+        stopAutoSlide();
+        return;
+      }
+
+      const buildSlidesHtml = (clsName) => posterSlides.map((p) => {
+        const imgTag = `<img class="${clsName}" src="${p.imageUrl}" alt="${p.judul}" onerror="this.style.display='none';">`;
+        if (p.linkUrl) {
+          return `<a class="slide-item inline-slide-item" href="${p.linkUrl}" target="_blank" rel="noopener noreferrer">${imgTag}</a>`;
+        }
+        return `<div class="slide-item inline-slide-item">${imgTag}</div>`;
+      }).join('');
+
+      modalTrack.innerHTML = buildSlidesHtml('slide-poster');
+      inlineTrack.innerHTML = buildSlidesHtml('inline-slide-poster');
+
+      dotsRow.innerHTML = posterSlides.map((_, idx) =>
+        `<span class="dot ${idx === 0 ? 'active' : ''}" onclick="goToSlide(${idx})"></span>`
+      ).join('');
+
+      openPromoPopup();
+    }
+
+    function updateSlideUI() {
+      const modalTrack = document.getElementById('slidesTrack');
+      const inlineTrack = document.getElementById('inlineSlidesTrack');
+      if (!posterSlides.length) return;
+
+      const offsetPct = currentSlide * 100;
+      if (modalTrack) modalTrack.style.transform = `translate3d(-${offsetPct}%, 0, 0)`;
+      if (inlineTrack) inlineTrack.style.transform = `translate3d(-${offsetPct}%, 0, 0)`;
+
+      document.querySelectorAll('#dotsRow .dot').forEach((d, i) => {
+        d.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function moveSlide(step) {
+      if (!posterSlides.length) return;
+      currentSlide = (currentSlide + step + posterSlides.length) % posterSlides.length;
+      updateSlideUI();
+    }
+
+    function goToSlide(idx) {
+      if (!posterSlides.length) return;
+      currentSlide = idx;
+      updateSlideUI();
+      startAutoSlide();
+    }
+
+    function startAutoSlide() {
+      stopAutoSlide();
+      if (posterSlides.length <= 1 || isAutoPaused) return;
+      autoSlideTimer = setInterval(() => {
+        moveSlide(1);
+      }, AUTO_SLIDE_MS);
+    }
+
+    function stopAutoSlide() {
+      if (autoSlideTimer) {
+        clearInterval(autoSlideTimer);
+        autoSlideTimer = null;
+      }
+    }
+
+    function pauseAutoSlide() {
+      isAutoPaused = true;
+      stopAutoSlide();
+    }
+
+    function resumeAutoSlide() {
+      isAutoPaused = false;
+      startAutoSlide();
+    }
+
+    function closePromo() {
+      document.getElementById('promoModal').classList.add('hidden');
+      requestAnimationFrame(updateSlideUI);
+      startAutoSlide();
+    }
+
+    function bindSwipe(viewportEl) {
+      if (!viewportEl) return;
+      viewportEl.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        pauseAutoSlide();
+      }, { passive: true });
+      viewportEl.addEventListener('touchend', (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 36) moveSlide(diff > 0 ? 1 : -1);
+        resumeAutoSlide();
+      }, { passive: true });
+    }
+
+    bindSwipe(document.getElementById('slidesViewport'));
+    bindSwipe(document.getElementById('inlineSlidesViewport'));
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const config = await apiRequest({ action: 'config' });
+        initApp(config);
+      } catch (err) {
+        document.getElementById('eventSelect').innerHTML = `<option value="">Error: ${err.message || 'Gagal memuat'}</option>`;
+      }
+    });
+
+    function initApp(config) {
+      globalConfig = config;
+
+      const sheetLogo = extractLogoUrl(config.logoUrl) || extractLogoUrl(config.events?.[0]?.logoUrl) || DEFAULT_LOGO_URL;
+      const topLogoEl = document.getElementById('topBrandLogo');
+      if (topLogoEl && sheetLogo) {
+        topLogoEl.src = sheetLogo;
+      }
+
+      const runText = config.runningText || 'Pengumuman Hasil Try Out TKA SD';
+      const marquee = document.getElementById('marqueeTrack');
+      marquee.innerHTML = `<span class="marquee-item">${runText}</span><span class="marquee-item">${runText}</span>`;
+
+      renderPosters(config.posters || []);
+
+      const select = document.getElementById('eventSelect');
+      select.innerHTML = '<option value="">Pilih Kegiatan</option>';
+      if (!config.events || !config.events.length) {
+        select.innerHTML = '<option value="">Pilih Kegiatan (Belum ada kegiatan AKTIF)</option>';
+        return;
+      }
+
+      config.events.forEach((ev, i) => {
+        const opt = document.createElement('option');
+        opt.value = ev.tabName;
+        opt.textContent = ev.title;
+        opt.dataset.idx = i;
+        select.appendChild(opt);
+      });
+
+      applyAcuanDisplay(config.acuan);
+    }
+
+    function applyAcuanDisplay(acuanObj) {
+      currentAcuan = acuanObj || { indo: 0, mtk: 0, jumlah: 0, rataRata: 0 };
+      document.getElementById('acuanIndo').textContent = fmt(currentAcuan.indo);
+      document.getElementById('acuanMtk').textContent = fmt(currentAcuan.mtk);
+      document.getElementById('acuanAvg').textContent = fmt(currentAcuan.rataRata);
+      document.getElementById('acuanSum').textContent = fmt(currentAcuan.jumlah);
+    }
+
+    async function handleEventChange() {
+      const select = document.getElementById('eventSelect');
+      const tabName = select.value;
+      const selectedOpt = select.options[select.selectedIndex];
+      const idx = selectedOpt && selectedOpt.dataset.idx !== undefined ? Number(selectedOpt.dataset.idx) : -1;
+      const evMeta = idx >= 0 ? globalConfig?.events?.[idx] : null;
+      const title = selectedOpt?.text || tabName;
+
+      const sheetLogo = extractLogoUrl(evMeta?.logoUrl) || extractLogoUrl(globalConfig?.logoUrl) || extractLogoUrl(globalConfig?.events?.[0]?.logoUrl) || DEFAULT_LOGO_URL;
+      const topLogoEl = document.getElementById('topBrandLogo');
+      if (topLogoEl && sheetLogo) {
+        topLogoEl.style.display = 'block';
+        document.getElementById('topBrandFallback').classList.add('hidden');
+        topLogoEl.src = sheetLogo;
+      }
+
+      const searchInput = document.getElementById('nameSearchInput');
+      const resultsBox = document.getElementById('nameSearchResults');
+      const btnCek = document.getElementById('btnCekNilai');
+
+      selectedStudent = null;
+      currentEventData = null;
+      searchInput.value = '';
+      resultsBox.innerHTML = '';
+      resultsBox.classList.add('hidden');
+      btnCek.disabled = true;
+
+      if (!tabName) {
+        applyAcuanDisplay(globalConfig?.acuan);
+        searchInput.disabled = true;
+        searchInput.placeholder = 'Ketik nama siswa...';
+        document.getElementById('eventCountBadge').textContent = '0 Peserta Hadir';
+        document.getElementById('eventAvgTitle').textContent = 'RATA-RATA KEGIATAN';
+        document.getElementById('eventIndo').textContent = '-';
+        document.getElementById('eventMtk').textContent = '-';
+        document.getElementById('eventAvgFooter').textContent = 'Pilih kegiatan untuk memuat data rata-rata.';
+        return;
+      }
+
+      applyAcuanDisplay(evMeta?.acuan || globalConfig?.acuan);
+      searchInput.disabled = true;
+      searchInput.placeholder = 'Memuat data peserta...';
+      document.getElementById('eventAvgTitle').textContent = 'RATA-RATA ' + String(title).toUpperCase();
+
+      try {
+        const data = await apiRequest({ action: 'event', tab: tabName });
+        currentEventData = data;
+        document.getElementById('eventCountBadge').textContent = `${data.totalPeserta} Peserta Hadir`;
+        document.getElementById('eventIndo').textContent = fmt(data.eventAvg.indo);
+        document.getElementById('eventMtk').textContent = fmt(data.eventAvg.mtk);
+        document.getElementById('eventAvgFooter').textContent =
+          `Rata-rata seluruh ${data.totalPeserta} peserta hadir (${fmt(data.eventAvg.gabungan)}).`;
+
+        searchInput.disabled = false;
+        searchInput.placeholder = 'Ketik nama siswa...';
+      } catch (err) {
+        searchInput.disabled = true;
+        searchInput.placeholder = err.message || 'Gagal memuat data';
+      }
+    }
+
+    function handleNameSearchInput() {
+      const searchInput = document.getElementById('nameSearchInput');
+      const resultsBox = document.getElementById('nameSearchResults');
+      const btnCek = document.getElementById('btnCekNilai');
+      const query = String(searchInput.value || '').trim().toLowerCase();
+
+      selectedStudent = null;
+      btnCek.disabled = true;
+
+      if (!query || !currentEventData || !Array.isArray(currentEventData.peserta)) {
+        resultsBox.innerHTML = '';
+        resultsBox.classList.add('hidden');
+        return;
+      }
+
+      const matches = currentEventData.peserta
+        .filter((p) => String(p.nama || '').toLowerCase().includes(query))
+        .slice(0, 25);
+
+      resultsBox.classList.remove('hidden');
+
+      if (!matches.length) {
+        resultsBox.innerHTML = '<div class="search-empty-note">Nama siswa tidak ditemukan.</div>';
+        return;
+      }
+
+      resultsBox.innerHTML = matches.map((p, idx) => `
+        <button type="button" class="search-item-btn" id="searchOpt_${idx}" onclick="selectSearchedStudent(${idx})">
+          <span class="search-item-name">${p.nama}</span>
+          <span class="search-item-meta">${p.sekolah}</span>
+        </button>
+      `).join('');
+
+      window.__currentNameMatches = matches;
+    }
+
+    function selectSearchedStudent(idx) {
+      const matches = window.__currentNameMatches || [];
+      const chosen = matches[idx];
+      if (!chosen) return;
+
+      selectedStudent = chosen;
+      document.getElementById('nameSearchInput').value = chosen.nama;
+      document.getElementById('btnCekNilai').disabled = false;
+
+      document.querySelectorAll('#nameSearchResults .search-item-btn').forEach((btn, i) => {
+        btn.classList.toggle('selected', i === idx);
+      });
+    }
+
+    function handleCekButtonClick() {
+      if (!selectedStudent) return;
+      showResult(selectedStudent);
+    }
+
+    function showResult(p) {
+      selectedStudent = p;
+      document.getElementById('overviewSection').classList.add('hidden');
+      document.getElementById('searchCardSection').classList.add('hidden');
+      document.getElementById('resultSection').classList.remove('hidden');
+      placePromoForResult(true);
+
+      const total = currentEventData?.totalPeserta || 0;
+      const isAboveAcuan = p.rata >= currentAcuan.rataRata;
+
+      document.getElementById('resRank').textContent = `#${p.rank}`;
+      document.getElementById('resRankSub').textContent = `dari ${total} Peserta Hadir`;
+      document.getElementById('resNama').textContent = p.nama;
+      document.getElementById('resSekolah').textContent = p.sekolah;
+
+      document.getElementById('resRata').textContent = fmt(p.rata);
+      document.getElementById('resJumlah').textContent = fmt(p.jumlah);
+      document.getElementById('resPositionTitle').textContent = `Peringkat #${p.rank} dari ${total} Peserta Hadir`;
+      document.getElementById('resPositionBadgeWrap').innerHTML = isAboveAcuan
+        ? '<span class="badge badge-green">Melampaui Nilai Acuan</span>'
+        : '<span class="badge badge-red">Di Bawah Nilai Acuan</span>';
+
+      document.getElementById('comparisonTableBody').innerHTML = `
+        <tr>
+          <td><strong>Bahasa Indonesia</strong></td>
+          <td class="col-green">${fmt(p.indo)}</td>
+          <td>${fmt(currentEventData.eventAvg.indo)}</td>
+          <td class="col-yellow">${fmt(currentAcuan.indo)}</td>
+        </tr>
+        <tr>
+          <td><strong>Matematika</strong></td>
+          <td class="col-green">${fmt(p.mtk)}</td>
+          <td>${fmt(currentEventData.eventAvg.mtk)}</td>
+          <td class="col-yellow">${fmt(currentAcuan.mtk)}</td>
+        </tr>
+        <tr style="border-top:2px solid rgba(34,197,94,0.3);">
+          <td><strong>Rata-Rata</strong></td>
+          <td class="col-green">${fmt(p.rata)}</td>
+          <td><strong>${fmt(currentEventData.eventAvg.gabungan)}</strong></td>
+          <td class="col-yellow">${fmt(currentAcuan.rataRata)}</td>
+        </tr>
+      `;
+
+      const subjects = [
+        {
+          name: 'Bahasa Indonesia',
+          score: p.indo,
+          evAvg: currentEventData.eventAvg.indo,
+          refAvg: currentAcuan.indo,
+          color: '#15803d',
+          icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>`
+        },
+        {
+          name: 'Matematika',
+          score: p.mtk,
+          evAvg: currentEventData.eventAvg.mtk,
+          refAvg: currentAcuan.mtk,
+          color: '#ca8a04',
+          icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="12" y2="14"></line></svg>`
+        }
+      ];
+
+      document.getElementById('subjectCardsContainer').innerHTML = subjects.map((s) => {
+        const diff = s.score - s.refAvg;
+        const isPass = diff >= 0;
+        const sign = isPass ? '+' : '';
+        const badgeCls = isPass ? 'badge-green' : 'badge-red';
+        const label = isPass ? 'Melampaui Acuan' : 'Di Bawah Acuan';
+        const pct = Math.max(0, Math.min((s.score / 100) * 100, 100));
+
+        return `
+          <div class="section-card">
+            <div class="subj-header">
+              <span class="subj-title">${s.icon}<span>${s.name}</span></span>
+              <span class="badge ${badgeCls}">${label}</span>
+            </div>
+            <div class="subj-score">${fmt(s.score)} <span>/100</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);">
+              <span>Rata-rata Event: <strong>${fmt(s.evAvg)}</strong></span>
+              <span>Acuan: <strong>${fmt(s.refAvg)}</strong></span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%;background:${s.color};"></div>
+            </div>
+            <div class="diff-row">
+              <span style="color:var(--text-muted);">Selisih vs Acuan (${fmt(s.refAvg)}):</span>
+              <span class="badge ${badgeCls}">${sign}${fmt(diff)} Poin</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetToSearch() {
+      selectedStudent = null;
+      document.getElementById('nameSearchInput').value = '';
+      document.getElementById('nameSearchResults').innerHTML = '';
+      document.getElementById('nameSearchResults').classList.add('hidden');
+      document.getElementById('btnCekNilai').disabled = true;
+      document.getElementById('resultSection').classList.add('hidden');
+      document.getElementById('overviewSection').classList.remove('hidden');
+      document.getElementById('searchCardSection').classList.remove('hidden');
+      placePromoForResult(false);
+      openPromoPopup();
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawGlassBubble(ctx, cx, cy, radius, tintRgba) {
+      ctx.save();
+      const grad = ctx.createRadialGradient(
+        cx - radius * 0.32,
+        cy - radius * 0.34,
+        radius * 0.08,
+        cx,
+        cy,
+        radius
+      );
+      grad.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+      grad.addColorStop(0.55, tintRgba);
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0.25)');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.beginPath();
+      ctx.ellipse(
+        cx - radius * 0.34,
+        cy - radius * 0.34,
+        radius * 0.24,
+        radius * 0.13,
+        -Math.PI / 4,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawLiquidGlassBackdrop(ctx, W, H) {
+      const baseGrad = ctx.createLinearGradient(0, 0, W, H);
+      baseGrad.addColorStop(0, '#dcf2e3');
+      baseGrad.addColorStop(0.52, '#f2f9f2');
+      baseGrad.addColorStop(1, '#fbf5dc');
+      ctx.fillStyle = baseGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      const orbs = [
+        { x: 180, y: 150, r: 340, c1: 'rgba(34, 197, 94, 0.30)', c2: 'rgba(34, 197, 94, 0)' },
+        { x: W - 180, y: 210, r: 320, c1: 'rgba(250, 204, 21, 0.28)', c2: 'rgba(250, 204, 21, 0)' },
+        { x: 260, y: H - 150, r: 350, c1: 'rgba(16, 185, 129, 0.24)', c2: 'rgba(16, 185, 129, 0)' },
+        { x: W - 240, y: H - 140, r: 300, c1: 'rgba(234, 179, 8, 0.22)', c2: 'rgba(234, 179, 8, 0)' }
+      ];
+
+      orbs.forEach((o) => {
+        const g = ctx.createRadialGradient(o.x, o.y, 10, o.x, o.y, o.r);
+        g.addColorStop(0, o.c1);
+        g.addColorStop(1, o.c2);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      const pad = 42;
+      const paneW = W - pad * 2;
+      const paneH = H - pad * 2;
+
+      ctx.save();
+      roundRectPath(ctx, pad, pad, paneW, paneH, 36);
+      const glassFill = ctx.createLinearGradient(0, pad, 0, H - pad);
+      glassFill.addColorStop(0, 'rgba(255, 255, 255, 0.78)');
+      glassFill.addColorStop(0.5, 'rgba(255, 255, 255, 0.64)');
+      glassFill.addColorStop(1, 'rgba(255, 255, 255, 0.76)');
+      ctx.fillStyle = glassFill;
+      ctx.fill();
+
+      roundRectPath(ctx, pad, pad, paneW, paneH, 36);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      roundRectPath(ctx, pad + 14, pad + 14, paneW - 28, paneH - 28, 26);
+      ctx.strokeStyle = 'rgba(21, 128, 61, 0.22)';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      const sheen = ctx.createLinearGradient(0, pad, W, pad + 320);
+      sheen.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
+      sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = sheen;
+      roundRectPath(ctx, pad + 4, pad + 4, paneW - 8, 280, 32);
+      ctx.fill();
+      ctx.restore();
+
+      drawGlassBubble(ctx, W - 96, 96, 34, 'rgba(134, 239, 172, 0.34)');
+      drawGlassBubble(ctx, W - 58, 134, 17, 'rgba(253, 224, 71, 0.36)');
+      drawGlassBubble(ctx, 102, H - 98, 36, 'rgba(253, 224, 71, 0.32)');
+      drawGlassBubble(ctx, 146, H - 64, 18, 'rgba(134, 239, 172, 0.36)');
+      drawGlassBubble(ctx, W - 92, H - 94, 26, 'rgba(134, 239, 172, 0.30)');
+    }
+
+    function drawDiamondRule(ctx, y, halfWidth, color) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(ctx.canvas.width / 2 - halfWidth, y);
+      ctx.lineTo(ctx.canvas.width / 2 + halfWidth, y);
+      ctx.stroke();
+
+      [-halfWidth, halfWidth].forEach((dx) => {
+        const cx = ctx.canvas.width / 2 + dx;
+        ctx.beginPath();
+        ctx.moveTo(cx, y - 6);
+        ctx.lineTo(cx + 6, y);
+        ctx.lineTo(cx, y + 6);
+        ctx.lineTo(cx - 6, y);
+        ctx.closePath();
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawScoreSummaryGlassBox(ctx, centerX, topY, p, totalPeserta) {
+      const boxW = 1160;
+      const boxH = 144;
+      const boxX = centerX - boxW / 2;
+
+      ctx.save();
+      roundRectPath(ctx, boxX, topY, boxW, boxH, 24);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      const items = [
+        { label: 'B. INDONESIA', val: fmt(p.indo) },
+        { label: 'MATEMATIKA', val: fmt(p.mtk) },
+        { label: 'RATA-RATA', val: fmt(p.rata) },
+        { label: 'PERINGKAT', val: `#${p.rank}${totalPeserta ? ' / ' + totalPeserta : ''}` }
+      ];
+
+      const colW = boxW / items.length;
+      items.forEach((it, idx) => {
+        const colCenter = boxX + colW * idx + colW / 2;
+        if (idx > 0) {
+          ctx.strokeStyle = 'rgba(8, 36, 20, 0.16)';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(boxX + colW * idx, topY + 22);
+          ctx.lineTo(boxX + colW * idx, topY + boxH - 22);
+          ctx.stroke();
+        }
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#3b5747';
+        ctx.font = `700 22px ${ROUNDED_FONT_STACK}`;
+        ctx.fillText(it.label, colCenter, topY + 46);
+
+        ctx.fillStyle = idx === 3 ? '#0f6b52' : '#082414';
+        ctx.font = `900 38px ${ROUNDED_FONT_STACK}`;
+        ctx.fillText(it.val, colCenter, topY + 106);
+      });
+      ctx.restore();
+    }
+
+    function drawSignatureMark(ctx, centerX, baseY) {
+      ctx.save();
+      ctx.strokeStyle = '#082414';
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.beginPath();
+      ctx.moveTo(centerX - 38, baseY - 12);
+      ctx.bezierCurveTo(centerX - 68, baseY - 66, centerX + 52, baseY - 76, centerX + 18, baseY - 16);
+      ctx.bezierCurveTo(centerX - 4, baseY + 14, centerX - 24, baseY - 2, centerX + 6, baseY - 34);
+      ctx.bezierCurveTo(centerX + 24, baseY - 56, centerX + 42, baseY - 46, centerX + 26, baseY + 18);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(centerX - 18, baseY - 8);
+      ctx.lineTo(centerX + 54, baseY - 14);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawFittedRoundedText(ctx, text, x, y, maxWidth, startSize, weight, color) {
+      let fontSize = startSize;
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      do {
+        ctx.font = `${weight} ${fontSize}px ${ROUNDED_FONT_STACK}`;
+        fontSize -= 2;
+      } while (ctx.measureText(text).width > maxWidth && fontSize > 24);
+      ctx.fillText(text, x, y);
+    }
+
+    function loadImagePromise(url) {
+      return new Promise((resolve) => {
+        if (!url) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    async function openCertificateModal() {
+      if (!selectedStudent || !currentEventData) return;
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+      const evSelect = document.getElementById('eventSelect');
+      const selectedOpt = evSelect.options[evSelect.selectedIndex];
+      const idx = selectedOpt && selectedOpt.dataset.idx !== undefined ? Number(selectedOpt.dataset.idx) : -1;
+      const evMeta = idx >= 0 ? globalConfig?.events?.[idx] : null;
+      const sheetLogoUrl =
+        extractLogoUrl(evMeta?.logoUrl) ||
+        extractLogoUrl(globalConfig?.logoUrl) ||
+        extractLogoUrl(globalConfig?.events?.[0]?.logoUrl) ||
+        DEFAULT_LOGO_URL;
+
+      const logoImg = await loadImagePromise(sheetLogoUrl);
+      const canvas = document.getElementById('certCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      const eventTitle = selectedOpt?.text || "TRY OUT TKA SD BERSAMA GAMA'88";
+      const p = selectedStudent;
+      const totalPeserta = currentEventData?.totalPeserta || 0;
+      const rankNum = Number(p.rank);
+      const isTopThree = rankNum >= 1 && rankNum <= 3;
+
+      drawLiquidGlassBackdrop(ctx, W, H);
+
+      if (logoImg) {
+        const maxLogoW = 240;
+        const maxLogoH = 92;
+        const ratio = Math.min(maxLogoW / logoImg.width, maxLogoH / logoImg.height);
+        const lw = logoImg.width * ratio;
+        const lh = logoImg.height * ratio;
+        ctx.drawImage(logoImg, 84, 76, lw, lh);
+      }
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0f6b52';
+      ctx.font = `900 84px ${ROUNDED_FONT_STACK}`;
+      ctx.fillText('SERTIFIKAT', W / 2, 214);
+
+      ctx.fillStyle = '#082414';
+      ctx.font = `700 38px ${ROUNDED_FONT_STACK}`;
+      ctx.fillText('Penghargaan', W / 2, 276);
+
+      ctx.fillStyle = '#3b5747';
+      ctx.font = `600 30px ${ROUNDED_FONT_STACK}`;
+      ctx.fillText('diberikan kepada :', W / 2, 326);
+
+      drawFittedRoundedText(ctx, String(p.nama || '').toUpperCase(), W / 2, 408, 1180, 64, '900', '#082414');
+      drawDiamondRule(ctx, 442, 390, '#ca8a04');
+
+      const statusText = isTopThree
+        ? `Peringkat ${rankNum} Try Out TKA`
+        : 'Peserta Try Out TKA SD';
+      ctx.fillStyle = '#0f6b52';
+      ctx.font = `900 42px ${ROUNDED_FONT_STACK}`;
+      ctx.fillText(statusText, W / 2, 510);
+
+      ctx.fillStyle = '#3b5747';
+      ctx.font = `600 30px ${ROUNDED_FONT_STACK}`;
+      ctx.fillText('Kerjasama', W / 2, 566);
+
+      drawFittedRoundedText(ctx, String(eventTitle).toUpperCase(), W / 2, 618, 1280, 40, '900', '#0f6b52');
+
+      drawScoreSummaryGlassBox(ctx, W / 2, 650, p, totalPeserta);
+
+      const signerCenterX = W - 320;
+      ctx.fillStyle = '#3b5747';
+      ctx.font = `700 26px ${ROUNDED_FONT_STACK}`;
+      ctx.fillText('Manager Operasional', signerCenterX, 850);
+
+      drawSignatureMark(ctx, signerCenterX, 944);
+
+      ctx.strokeStyle = 'rgba(8, 36, 20, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(signerCenterX - 210, 966);
+      ctx.lineTo(signerCenterX + 210, 966);
+      ctx.stroke();
+
+      ctx.fillStyle = '#082414';
+      ctx.font = `800 30px ${ROUNDED_FONT_STACK}`;
+      ctx.fillText('Arief Bachtiar', signerCenterX, 1008);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      document.getElementById('certPreviewImg').src = dataUrl;
+      const dlLink = document.getElementById('certDownloadLink');
+      dlLink.href = dataUrl;
+      dlLink.download = `Sertifikat_TO_${String(p.nama || 'Peserta').replace(/[^A-Z0-9]+/gi, '_')}.png`;
+      document.getElementById('certModal').classList.remove('hidden');
+    }
+
+    function closeCertModal() {
+      document.getElementById('certModal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
