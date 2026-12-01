@@ -1326,12 +1326,16 @@
 
     const DEFAULT_LOGO_URL = 'https://i.ibb.co.com/YYbR4rs/logo-hijau.png';
     const ROUNDED_FONT_STACK = '"Arial Rounded MT Bold", "Nunito", Arial, sans-serif';
+    const API_TIMEOUT_MS = 12000;
 
     let globalConfig = null;
     let currentAcuan = { indo: 0, mtk: 0, jumlah: 0, rataRata: 0 };
     let currentEventData = null;
     let selectedStudent = null;
     let activeCertBlobUrl = '';
+
+    const responseCache = new Map();
+    const inflightRequests = new Map();
 
     let posterSlides = [];
     let currentSlide = 0;
@@ -1346,22 +1350,72 @@
       maximumFractionDigits: 2
     });
 
-    async function apiRequest(paramsObj = {}) {
-      const url = new URL(API_BASE_URL);
-      Object.entries(paramsObj).forEach(([k, v]) => {
-        if (v !== undefined && v !== null && String(v) !== '') {
-          url.searchParams.set(k, String(v));
+    function buildRequestKey(paramsObj = {}) {
+      return Object.entries(paramsObj)
+        .filter(([, v]) => v !== undefined && v !== null && String(v) !== '')
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([k, v]) => `${k}=${String(v)}`)
+        .join('&');
+    }
+
+    async function apiRequest(paramsObj = {}, { forceRefresh = false } = {}) {
+      const key = buildRequestKey(paramsObj);
+
+      if (!forceRefresh && responseCache.has(key)) {
+        return responseCache.get(key);
+      }
+
+      if (!forceRefresh && inflightRequests.has(key)) {
+        return inflightRequests.get(key);
+      }
+
+      const promise = (async () => {
+        const url = new URL(API_BASE_URL);
+        Object.entries(paramsObj).forEach(([k, v]) => {
+          if (v !== undefined && v !== null && String(v) !== '') {
+            url.searchParams.set(k, String(v));
+          }
+        });
+
+        const controller = new AbortController();
+        const timerId = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+
+        try {
+          const res = await fetch(url.toString(), {
+            method: 'GET',
+            redirect: 'follow',
+            cache: 'default',
+            signal: controller.signal
+          });
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          if (data && data.error) {
+            throw new Error(data.message || 'Gagal memuat data.');
+          }
+          responseCache.set(key, data);
+          return data;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            throw new Error('Koneksi terlalu lama. Coba lagi.');
+          }
+          throw err;
+        } finally {
+          clearTimeout(timerId);
+          inflightRequests.delete(key);
         }
-      });
-      const res = await fetch(url.toString(), { method: 'GET', redirect: 'follow' });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
+      })();
+
+      if (!forceRefresh) {
+        inflightRequests.set(key, promise);
       }
-      const data = await res.json();
-      if (data && data.error) {
-        throw new Error(data.message || 'Gagal memuat data.');
-      }
-      return data;
+      return promise;
+    }
+
+    function prefetchEventData(tabName) {
+      if (!tabName) return;
+      apiRequest({ action: 'event', tab: tabName }).catch(() => {});
     }
 
     function extractLogoUrl(raw) {
@@ -1418,7 +1472,7 @@
       }
 
       const buildSlidesHtml = (clsName) => posterSlides.map((p) => {
-        const imgTag = `<img class="${clsName}" src="${p.imageUrl}" alt="${p.judul}" onerror="this.style.display='none';">`;
+        const imgTag = `<img class="${clsName}" src="${p.imageUrl}" alt="${p.judul}" loading="eager" decoding="async" onerror="this.style.display='none';">`;
         if (p.linkUrl) {
           return `<a class="slide-item inline-slide-item" href="${p.linkUrl}" target="_blank" rel="noopener noreferrer">${imgTag}</a>`;
         }
@@ -1549,6 +1603,11 @@
       });
 
       applyAcuanDisplay(config.acuan);
+
+      // Prefetch kegiatan pertama di latar belakang agar saat dipilih langsung muncul
+      if (config.events[0]?.tabName) {
+        prefetchEventData(config.events[0].tabName);
+      }
     }
 
     function applyAcuanDisplay(acuanObj) {
@@ -1557,6 +1616,15 @@
       document.getElementById('acuanMtk').textContent = fmt(currentAcuan.mtk);
       document.getElementById('acuanAvg').textContent = fmt(currentAcuan.rataRata);
       document.getElementById('acuanSum').textContent = fmt(currentAcuan.jumlah);
+    }
+
+    function renderEventOverview(data) {
+      currentEventData = data;
+      document.getElementById('eventCountBadge').textContent = `${data.totalPeserta} Peserta Hadir`;
+      document.getElementById('eventIndo').textContent = fmt(data.eventAvg.indo);
+      document.getElementById('eventMtk').textContent = fmt(data.eventAvg.mtk);
+      document.getElementById('eventAvgFooter').textContent =
+        `Rata-rata seluruh ${data.totalPeserta} peserta hadir (${fmt(data.eventAvg.gabungan)}).`;
     }
 
     async function handleEventChange() {
@@ -1599,19 +1667,22 @@
       }
 
       applyAcuanDisplay(evMeta?.acuan || globalConfig?.acuan);
+      document.getElementById('eventAvgTitle').textContent = 'RATA-RATA ' + String(title).toUpperCase();
+
+      const cacheKey = buildRequestKey({ action: 'event', tab: tabName });
+      if (responseCache.has(cacheKey)) {
+        renderEventOverview(responseCache.get(cacheKey));
+        searchInput.disabled = false;
+        searchInput.placeholder = 'Ketik nama siswa...';
+        return;
+      }
+
       searchInput.disabled = true;
       searchInput.placeholder = 'Memuat data peserta...';
-      document.getElementById('eventAvgTitle').textContent = 'RATA-RATA ' + String(title).toUpperCase();
 
       try {
         const data = await apiRequest({ action: 'event', tab: tabName });
-        currentEventData = data;
-        document.getElementById('eventCountBadge').textContent = `${data.totalPeserta} Peserta Hadir`;
-        document.getElementById('eventIndo').textContent = fmt(data.eventAvg.indo);
-        document.getElementById('eventMtk').textContent = fmt(data.eventAvg.mtk);
-        document.getElementById('eventAvgFooter').textContent =
-          `Rata-rata seluruh ${data.totalPeserta} peserta hadir (${fmt(data.eventAvg.gabungan)}).`;
-
+        renderEventOverview(data);
         searchInput.disabled = false;
         searchInput.placeholder = 'Ketik nama siswa...';
       } catch (err) {
@@ -1685,14 +1756,14 @@
       const total = currentEventData?.totalPeserta || 0;
       const isAboveAcuan = p.rata >= currentAcuan.rataRata;
 
-      document.getElementById('resRank').textContent = `#${p.rank}`;
+      document.getElementById('resRank').textContent = `${p.rank}`;
       document.getElementById('resRankSub').textContent = `dari ${total} Peserta Hadir`;
       document.getElementById('resNama').textContent = p.nama;
       document.getElementById('resSekolah').textContent = p.sekolah;
 
       document.getElementById('resRata').textContent = fmt(p.rata);
       document.getElementById('resJumlah').textContent = fmt(p.jumlah);
-      document.getElementById('resPositionTitle').textContent = `Peringkat #${p.rank} dari ${total} Peserta Hadir`;
+      document.getElementById('resPositionTitle').textContent = `Peringkat ${p.rank} dari ${total} Peserta Hadir`;
       document.getElementById('resPositionBadgeWrap').innerHTML = isAboveAcuan
         ? '<span class="badge badge-green">Melampaui Nilai Acuan</span>'
         : '<span class="badge badge-red">Di Bawah Nilai Acuan</span>';
