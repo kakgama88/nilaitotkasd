@@ -1005,7 +1005,7 @@
         <span>Pratinjau Sertifikat Hasil Try Out</span>
       </div>
       <img id="certPreviewImg" src="" alt="Preview Sertifikat" style="width:100%;border-radius:14px;display:block;margin-bottom:12px;">
-      <a id="certDownloadLink" class="btn-gold" style="text-decoration:none;" download="Sertifikat_TryOut.png">
+      <a id="certDownloadLink" class="btn-gold" style="text-decoration:none;" href="#" onclick="handleCertificateDownloadClick(event)">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
@@ -1324,6 +1324,7 @@
     let currentEventData = null;
     let selectedStudent = null;
     let activeCertBlobUrl = '';
+    let activeCertFileName = 'Sertifikat_TryOut.png';
 
     const responseCache = new Map();
     const inflightRequests = new Map();
@@ -1344,6 +1345,11 @@
     const round2 = (num) => Math.round((Number(num) || 0) * 100) / 100;
 
     const formatRankValue = (rank) => String(rank ?? '').replace(/^#+/, '').trim();
+
+    function isSafariBrowser() {
+      const ua = navigator.userAgent || '';
+      return /Safari/i.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|OPiOS|Android/i.test(ua);
+    }
 
     function isCurrentEventKkgGugus2() {
       if (currentEventData && typeof currentEventData.hasIpas === 'boolean') {
@@ -2193,25 +2199,40 @@
 
     function exportCanvasToDownloadUrl(canvas) {
       return new Promise((resolve, reject) => {
-        try {
-          const dataUrl = canvas.toDataURL('image/png');
-          if (dataUrl && dataUrl.startsWith('data:image/png')) {
-            return resolve({ href: dataUrl, isBlob: false });
-          }
-        } catch (e) {
-          // Lanjut ke toBlob
-        }
-
         if (canvas.toBlob) {
           canvas.toBlob((blob) => {
             if (!blob) return reject(new Error('Gagal membuat file gambar sertifikat.'));
             const blobUrl = URL.createObjectURL(blob);
-            resolve({ href: blobUrl, isBlob: true });
+            resolve({ href: blobUrl, blob: blob, isBlob: true });
           }, 'image/png');
-        } else {
-          reject(new Error('Browser tidak mendukung ekspor gambar canvas.'));
+          return;
         }
+
+        try {
+          const dataUrl = canvas.toDataURL('image/png');
+          if (dataUrl && dataUrl.startsWith('data:image/png')) {
+            return resolve({ href: dataUrl, blob: null, isBlob: false });
+          }
+        } catch (e) {
+          // Lanjut ke error di bawah
+        }
+
+        reject(new Error('Browser tidak mendukung ekspor gambar canvas.'));
       });
+    }
+
+    function handleCertificateDownloadClick(e) {
+      const dlLink = document.getElementById('certDownloadLink');
+      const currentHref = dlLink ? dlLink.getAttribute('href') : '';
+      if (!currentHref || currentHref === '#') {
+        e.preventDefault();
+        return;
+      }
+
+      if (isSafariBrowser() && /iPhone|iPad|iPod/i.test(navigator.userAgent || '')) {
+        e.preventDefault();
+        window.open(currentHref, '_blank', 'noopener,noreferrer');
+      }
     }
 
     async function openCertificateModal() {
@@ -2315,6 +2336,7 @@
         }
 
         const fileName = `Sertifikat_TO_${String(p.nama || 'Peserta').replace(/[^A-Z0-9]+/gi, '_')}.png`;
+        activeCertFileName = fileName;
         document.getElementById('certPreviewImg').src = exported.href;
         const dlLink = document.getElementById('certDownloadLink');
         dlLink.href = exported.href;
