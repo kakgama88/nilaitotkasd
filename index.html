@@ -6,6 +6,7 @@
   <title>Gama'88</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://script.google.com">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -1326,7 +1327,7 @@
 
     const DEFAULT_LOGO_URL = 'https://i.ibb.co.com/YYbR4rs/logo-hijau.png';
     const ROUNDED_FONT_STACK = '"Arial Rounded MT Bold", "Nunito", Arial, sans-serif';
-    const API_TIMEOUT_MS = 12000;
+    const API_TIMEOUT_MS = 8000;
 
     let globalConfig = null;
     let currentAcuan = { indo: 0, mtk: 0, jumlah: 0, rataRata: 0 };
@@ -1349,6 +1350,8 @@
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
+
+    const formatRankValue = (rank) => String(rank ?? '').replace(/^#+/, '').trim();
 
     function buildRequestKey(paramsObj = {}) {
       return Object.entries(paramsObj)
@@ -1384,7 +1387,6 @@
           const res = await fetch(url.toString(), {
             method: 'GET',
             redirect: 'follow',
-            cache: 'default',
             signal: controller.signal
           });
           if (!res.ok) {
@@ -1398,7 +1400,7 @@
           return data;
         } catch (err) {
           if (err && err.name === 'AbortError') {
-            throw new Error('Koneksi terlalu lama. Coba lagi.');
+            throw new Error('Koneksi lambat. Coba lagi.');
           }
           throw err;
         } finally {
@@ -1471,16 +1473,16 @@
         return;
       }
 
-      const buildSlidesHtml = (clsName) => posterSlides.map((p) => {
-        const imgTag = `<img class="${clsName}" src="${p.imageUrl}" alt="${p.judul}" loading="eager" decoding="async" onerror="this.style.display='none';">`;
+      const buildSlidesHtml = (clsName, loadMode) => posterSlides.map((p) => {
+        const imgTag = `<img class="${clsName}" src="${p.imageUrl}" alt="${p.judul}" loading="${loadMode}" decoding="async" onerror="this.style.display='none';">`;
         if (p.linkUrl) {
           return `<a class="slide-item inline-slide-item" href="${p.linkUrl}" target="_blank" rel="noopener noreferrer">${imgTag}</a>`;
         }
         return `<div class="slide-item inline-slide-item">${imgTag}</div>`;
       }).join('');
 
-      modalTrack.innerHTML = buildSlidesHtml('slide-poster');
-      inlineTrack.innerHTML = buildSlidesHtml('inline-slide-poster');
+      modalTrack.innerHTML = buildSlidesHtml('slide-poster', 'eager');
+      inlineTrack.innerHTML = buildSlidesHtml('inline-slide-poster', 'lazy');
 
       dotsRow.innerHTML = posterSlides.map((_, idx) =>
         `<span class="dot ${idx === 0 ? 'active' : ''}" onclick="goToSlide(${idx})"></span>`
@@ -1604,7 +1606,6 @@
 
       applyAcuanDisplay(config.acuan);
 
-      // Prefetch kegiatan pertama di latar belakang agar saat dipilih langsung muncul
       if (config.events[0]?.tabName) {
         prefetchEventData(config.events[0].tabName);
       }
@@ -1755,15 +1756,16 @@
 
       const total = currentEventData?.totalPeserta || 0;
       const isAboveAcuan = p.rata >= currentAcuan.rataRata;
+      const rankClean = formatRankValue(p.rank);
 
-      document.getElementById('resRank').textContent = `${p.rank}`;
+      document.getElementById('resRank').textContent = rankClean;
       document.getElementById('resRankSub').textContent = `dari ${total} Peserta Hadir`;
       document.getElementById('resNama').textContent = p.nama;
       document.getElementById('resSekolah').textContent = p.sekolah;
 
       document.getElementById('resRata').textContent = fmt(p.rata);
       document.getElementById('resJumlah').textContent = fmt(p.jumlah);
-      document.getElementById('resPositionTitle').textContent = `Peringkat ${p.rank} dari ${total} Peserta Hadir`;
+      document.getElementById('resPositionTitle').textContent = `Peringkat ${rankClean} dari ${total} Peserta Hadir`;
       document.getElementById('resPositionBadgeWrap').innerHTML = isAboveAcuan
         ? '<span class="badge badge-green">Melampaui Nilai Acuan</span>'
         : '<span class="badge badge-red">Di Bawah Nilai Acuan</span>';
@@ -1994,6 +1996,7 @@
       const boxW = 1160;
       const boxH = 144;
       const boxX = centerX - boxW / 2;
+      const rankClean = formatRankValue(p.rank);
 
       ctx.save();
       roundRectPath(ctx, boxX, topY, boxW, boxH, 24);
@@ -2007,7 +2010,7 @@
         { label: 'B. INDONESIA', val: fmt(p.indo) },
         { label: 'MATEMATIKA', val: fmt(p.mtk) },
         { label: 'RATA-RATA', val: fmt(p.rata) },
-        { label: 'PERINGKAT', val: `#${p.rank}${totalPeserta ? ' / ' + totalPeserta : ''}` }
+        { label: 'PERINGKAT', val: `${rankClean}${totalPeserta ? ' / ' + totalPeserta : ''}` }
       ];
 
       const colW = boxW / items.length;
@@ -2073,8 +2076,7 @@
         img.crossOrigin = 'anonymous';
         img.onload = () => resolve(img);
         img.onerror = () => resolve(null);
-        const sep = url.includes('?') ? '&' : '?';
-        img.src = `${url}${sep}cors_retry=1`;
+        img.src = url;
       });
     }
 
@@ -2127,7 +2129,7 @@
         const eventTitle = selectedOpt?.text || "TRY OUT TKA SD BERSAMA GAMA'88";
         const p = selectedStudent;
         const totalPeserta = currentEventData?.totalPeserta || 0;
-        const rankNum = Number(p.rank);
+        const rankNum = Number(formatRankValue(p.rank));
         const isTopThree = rankNum >= 1 && rankNum <= 3;
 
         drawLiquidGlassBackdrop(ctx, W, H);
