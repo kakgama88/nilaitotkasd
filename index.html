@@ -1223,26 +1223,16 @@
             <div id="resPositionBadgeWrap" style="margin-top:6px;"></div>
           </div>
 
-          <div class="section-card">
+          <div class="section-card" id="comparisonCard">
             <div class="field-label" style="margin-bottom:8px;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <rect x="3" y="3" width="18" height="18" rx="2"></rect>
                 <line x1="3" y1="9" x2="21" y2="9"></line>
                 <line x1="9" y1="21" x2="9" y2="9"></line>
               </svg>
-              <span>Tabel Perbandingan Nilai</span>
+              <span id="comparisonCardTitle">Tabel Perbandingan Nilai</span>
             </div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Mata Pelajaran</th>
-                  <th class="col-green">Peserta</th>
-                  <th>Event</th>
-                  <th class="col-yellow">Acuan</th>
-                </tr>
-              </thead>
-              <tbody id="comparisonTableBody"></tbody>
-            </table>
+            <div id="comparisonTablesContainer"></div>
           </div>
 
           <div id="subjectCardsContainer"></div>
@@ -1350,6 +1340,8 @@
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
+
+    const round2 = (num) => Math.round((Number(num) || 0) * 100) / 100;
 
     const formatRankValue = (rank) => String(rank ?? '').replace(/^#+/, '').trim();
 
@@ -1781,38 +1773,96 @@
         ? '<span class="badge badge-green">Melampaui Nilai Acuan</span>'
         : '<span class="badge badge-red">Di Bawah Nilai Acuan</span>';
 
-      const ipasTableRow = showIpas
+      const rataTanpaIpas = round2((Number(p.indo || 0) + Number(p.mtk || 0)) / 2);
+      const rataDenganIpas = round2((Number(p.indo || 0) + Number(p.mtk || 0) + ipasScore) / 3);
+      const eventAvg3Mapel = currentEventData.eventAvg?.gabungan3Mapel ??
+        round2((Number(currentEventData.eventAvg.indo || 0) + Number(currentEventData.eventAvg.mtk || 0) + ipasEventAvg) / 3);
+
+      document.getElementById('comparisonCardTitle').textContent = showIpas
+        ? 'Tabel Perbandingan Nilai — Tanpa IPAS (Acuan 2 Mapel)'
+        : 'Tabel Perbandingan Nilai';
+
+      const tableWithoutIpasHtml = `
+        <table>
+          <thead>
+            <tr>
+              <th>Mata Pelajaran</th>
+              <th class="col-green">Peserta</th>
+              <th>Event</th>
+              <th class="col-yellow">Acuan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bahasa Indonesia</strong></td>
+              <td class="col-green">${fmt(p.indo)}</td>
+              <td>${fmt(currentEventData.eventAvg.indo)}</td>
+              <td class="col-yellow">${fmt(currentAcuan.indo)}</td>
+            </tr>
+            <tr>
+              <td><strong>Matematika</strong></td>
+              <td class="col-green">${fmt(p.mtk)}</td>
+              <td>${fmt(currentEventData.eventAvg.mtk)}</td>
+              <td class="col-yellow">${fmt(currentAcuan.mtk)}</td>
+            </tr>
+            <tr style="border-top:2px solid rgba(34,197,94,0.3);">
+              <td><strong>Rata-Rata (2 Mapel)</strong></td>
+              <td class="col-green">${fmt(rataTanpaIpas)}</td>
+              <td><strong>${fmt(currentEventData.eventAvg.gabungan)}</strong></td>
+              <td class="col-yellow">${fmt(currentAcuan.rataRata)}</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+
+      const tableWithIpasHtml = showIpas
         ? `
-          <tr>
-            <td><strong>IPAS</strong></td>
-            <td class="col-green">${fmt(ipasScore)}</td>
-            <td>${fmt(ipasEventAvg)}</td>
-            <td class="col-yellow">-</td>
-          </tr>
+          <div style="margin-top:16px;padding-top:12px;border-top:1px dashed rgba(148,163,184,0.38);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+              <span style="font-size:12px;font-weight:900;">Dengan IPAS (Preview 3 Mapel)</span>
+              <span class="badge badge-yellow">Tanpa Acuan</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Mata Pelajaran</th>
+                  <th class="col-green">Peserta</th>
+                  <th>Event</th>
+                  <th class="col-yellow">Acuan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Bahasa Indonesia</strong></td>
+                  <td class="col-green">${fmt(p.indo)}</td>
+                  <td>${fmt(currentEventData.eventAvg.indo)}</td>
+                  <td class="col-yellow">-</td>
+                </tr>
+                <tr>
+                  <td><strong>Matematika</strong></td>
+                  <td class="col-green">${fmt(p.mtk)}</td>
+                  <td>${fmt(currentEventData.eventAvg.mtk)}</td>
+                  <td class="col-yellow">-</td>
+                </tr>
+                <tr>
+                  <td><strong>IPAS</strong></td>
+                  <td class="col-green">${fmt(ipasScore)}</td>
+                  <td>${fmt(ipasEventAvg)}</td>
+                  <td class="col-yellow">-</td>
+                </tr>
+                <tr style="border-top:2px solid rgba(34,197,94,0.3);">
+                  <td><strong>Rata-Rata (3 Mapel)</strong></td>
+                  <td class="col-green">${fmt(rataDenganIpas)}</td>
+                  <td><strong>${fmt(eventAvg3Mapel)}</strong></td>
+                  <td class="col-yellow">-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         `
         : '';
 
-      document.getElementById('comparisonTableBody').innerHTML = `
-        <tr>
-          <td><strong>Bahasa Indonesia</strong></td>
-          <td class="col-green">${fmt(p.indo)}</td>
-          <td>${fmt(currentEventData.eventAvg.indo)}</td>
-          <td class="col-yellow">${fmt(currentAcuan.indo)}</td>
-        </tr>
-        <tr>
-          <td><strong>Matematika</strong></td>
-          <td class="col-green">${fmt(p.mtk)}</td>
-          <td>${fmt(currentEventData.eventAvg.mtk)}</td>
-          <td class="col-yellow">${fmt(currentAcuan.mtk)}</td>
-        </tr>
-        ${ipasTableRow}
-        <tr style="border-top:2px solid rgba(34,197,94,0.3);">
-          <td><strong>Rata-Rata</strong></td>
-          <td class="col-green">${fmt(p.rata)}</td>
-          <td><strong>${fmt(currentEventData.eventAvg.gabungan)}</strong></td>
-          <td class="col-yellow">${fmt(currentAcuan.rataRata)}</td>
-        </tr>
-      `;
+      document.getElementById('comparisonTablesContainer').innerHTML = tableWithoutIpasHtml + tableWithIpasHtml;
 
       const subjects = [
         {
