@@ -1353,6 +1353,14 @@
 
     const formatRankValue = (rank) => String(rank ?? '').replace(/^#+/, '').trim();
 
+    function isCurrentEventKkgGugus2() {
+      if (currentEventData && typeof currentEventData.hasIpas === 'boolean') {
+        return currentEventData.hasIpas;
+      }
+      const tab = String(currentEventData?.tabName || document.getElementById('eventSelect')?.value || '').toUpperCase();
+      return tab === 'TOTKA_GAMA88_X_KKGGUGUS2JTA' || (tab.includes('KKG') && tab.includes('GUGUS'));
+    }
+
     function buildRequestKey(paramsObj = {}) {
       return Object.entries(paramsObj)
         .filter(([, v]) => v !== undefined && v !== null && String(v) !== '')
@@ -1757,6 +1765,9 @@
       const total = currentEventData?.totalPeserta || 0;
       const isAboveAcuan = p.rata >= currentAcuan.rataRata;
       const rankClean = formatRankValue(p.rank);
+      const showIpas = isCurrentEventKkgGugus2();
+      const ipasScore = Number(p.ipas || 0);
+      const ipasEventAvg = Number(currentEventData?.eventAvg?.ipas || 0);
 
       document.getElementById('resRank').textContent = rankClean;
       document.getElementById('resRankSub').textContent = `dari ${total} Peserta Hadir`;
@@ -1769,6 +1780,17 @@
       document.getElementById('resPositionBadgeWrap').innerHTML = isAboveAcuan
         ? '<span class="badge badge-green">Melampaui Nilai Acuan</span>'
         : '<span class="badge badge-red">Di Bawah Nilai Acuan</span>';
+
+      const ipasTableRow = showIpas
+        ? `
+          <tr>
+            <td><strong>IPAS</strong></td>
+            <td class="col-green">${fmt(ipasScore)}</td>
+            <td>${fmt(ipasEventAvg)}</td>
+            <td class="col-yellow">-</td>
+          </tr>
+        `
+        : '';
 
       document.getElementById('comparisonTableBody').innerHTML = `
         <tr>
@@ -1783,6 +1805,7 @@
           <td>${fmt(currentEventData.eventAvg.mtk)}</td>
           <td class="col-yellow">${fmt(currentAcuan.mtk)}</td>
         </tr>
+        ${ipasTableRow}
         <tr style="border-top:2px solid rgba(34,197,94,0.3);">
           <td><strong>Rata-Rata</strong></td>
           <td class="col-green">${fmt(p.rata)}</td>
@@ -1810,7 +1833,7 @@
         }
       ];
 
-      document.getElementById('subjectCardsContainer').innerHTML = subjects.map((s) => {
+      let cardsHtml = subjects.map((s) => {
         const diff = s.score - s.refAvg;
         const isPass = diff >= 0;
         const sign = isPass ? '+' : '';
@@ -1839,6 +1862,34 @@
           </div>
         `;
       }).join('');
+
+      if (showIpas) {
+        const ipasPct = Math.max(0, Math.min((ipasScore / 100) * 100, 100));
+        cardsHtml += `
+          <div class="section-card">
+            <div class="subj-header">
+              <span class="subj-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 3v18M3 12h18"></path>
+                </svg>
+                <span>IPAS</span>
+              </span>
+              <span class="badge badge-yellow">Preview Nilai (Tanpa Acuan)</span>
+            </div>
+            <div class="subj-score">${fmt(ipasScore)} <span>/100</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);">
+              <span>Rata-rata Event: <strong>${fmt(ipasEventAvg)}</strong></span>
+              <span>Acuan: <strong>Tidak Ada</strong></span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${ipasPct}%;background:#0f766e;"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('subjectCardsContainer').innerHTML = cardsHtml;
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1992,7 +2043,7 @@
       ctx.restore();
     }
 
-    function drawScoreSummaryGlassBox(ctx, centerX, topY, p, totalPeserta) {
+    function drawScoreSummaryGlassBox(ctx, centerX, topY, p, totalPeserta, includeIpas = false) {
       const boxW = 1160;
       const boxH = 144;
       const boxX = centerX - boxW / 2;
@@ -2008,12 +2059,22 @@
 
       const items = [
         { label: 'B. INDONESIA', val: fmt(p.indo) },
-        { label: 'MATEMATIKA', val: fmt(p.mtk) },
-        { label: 'RATA-RATA', val: fmt(p.rata) },
-        { label: 'PERINGKAT', val: `${rankClean}${totalPeserta ? ' / ' + totalPeserta : ''}` }
+        { label: 'MATEMATIKA', val: fmt(p.mtk) }
       ];
 
+      if (includeIpas) {
+        items.push({ label: 'IPAS', val: fmt(p.ipas || 0) });
+      }
+
+      items.push(
+        { label: 'RATA-RATA', val: fmt(p.rata) },
+        { label: 'PERINGKAT', val: `${rankClean}${totalPeserta ? ' / ' + totalPeserta : ''}` }
+      );
+
       const colW = boxW / items.length;
+      const labelFontSize = includeIpas ? 19 : 22;
+      const valFontSize = includeIpas ? 32 : 38;
+
       items.forEach((it, idx) => {
         const colCenter = boxX + colW * idx + colW / 2;
         if (idx > 0) {
@@ -2027,11 +2088,11 @@
 
         ctx.textAlign = 'center';
         ctx.fillStyle = '#3b5747';
-        ctx.font = `700 22px ${ROUNDED_FONT_STACK}`;
+        ctx.font = `700 ${labelFontSize}px ${ROUNDED_FONT_STACK}`;
         ctx.fillText(it.label, colCenter, topY + 46);
 
-        ctx.fillStyle = idx === 3 ? '#0f6b52' : '#082414';
-        ctx.font = `900 38px ${ROUNDED_FONT_STACK}`;
+        ctx.fillStyle = idx === items.length - 1 ? '#0f6b52' : '#082414';
+        ctx.font = `900 ${valFontSize}px ${ROUNDED_FONT_STACK}`;
         ctx.fillText(it.val, colCenter, topY + 106);
       });
       ctx.restore();
@@ -2131,6 +2192,7 @@
         const totalPeserta = currentEventData?.totalPeserta || 0;
         const rankNum = Number(formatRankValue(p.rank));
         const isTopThree = rankNum >= 1 && rankNum <= 3;
+        const includeIpas = isCurrentEventKkgGugus2();
 
         drawLiquidGlassBackdrop(ctx, W, H);
 
@@ -2172,7 +2234,7 @@
 
         drawFittedRoundedText(ctx, String(eventTitle).toUpperCase(), W / 2, 618, 1280, 40, '900', '#0f6b52');
 
-        drawScoreSummaryGlassBox(ctx, W / 2, 650, p, totalPeserta);
+        drawScoreSummaryGlassBox(ctx, W / 2, 650, p, totalPeserta, includeIpas);
 
         const signerCenterX = W - 320;
         ctx.fillStyle = '#3b5747';
