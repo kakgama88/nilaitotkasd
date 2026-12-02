@@ -1205,7 +1205,7 @@
             <div>
               <div style="font-size:10.5px;font-weight:900;color:var(--text-muted);letter-spacing:0.4px;">RINGKASAN CAPAIAN NILAI</div>
               <div style="font-size:15px;font-weight:900;color:var(--accent-green-text);margin-top:2px;">
-                Rata-rata <span id="resRata">0,00</span> &bull; Jumlah <span id="resJumlah">0,00</span>
+                Jumlah <span id="resJumlah">0,00</span> &bull; Rata-rata <span id="resRata">0,00</span>
               </div>
             </div>
           </div>
@@ -1230,7 +1230,7 @@
                 <line x1="3" y1="9" x2="21" y2="9"></line>
                 <line x1="9" y1="21" x2="9" y2="9"></line>
               </svg>
-              <span id="comparisonCardTitle">Tabel Perbandingan Nilai</span>
+              <span id="comparisonCardTitle">Tabel Perbandingan Nilai TO dan Nilai TKA Kota Bekasi</span>
             </div>
             <div id="comparisonTablesContainer"></div>
           </div>
@@ -1772,8 +1772,8 @@
       document.getElementById('resNama').textContent = p.nama;
       document.getElementById('resSekolah').textContent = p.sekolah;
 
-      document.getElementById('resRata').textContent = fmt(p.rata);
       document.getElementById('resJumlah').textContent = fmt(p.jumlah);
+      document.getElementById('resRata').textContent = fmt(p.rata);
       document.getElementById('resPositionTitle').textContent = `Peringkat ${rankClean} dari ${total} Peserta Hadir`;
       document.getElementById('resPositionBadgeWrap').innerHTML = isAboveAcuan
         ? '<span class="badge badge-green">Melampaui Nilai Acuan</span>'
@@ -1784,9 +1784,8 @@
       const eventAvg3Mapel = currentEventData.eventAvg?.gabungan3Mapel ??
         round2((Number(currentEventData.eventAvg.indo || 0) + Number(currentEventData.eventAvg.mtk || 0) + ipasEventAvg) / 3);
 
-      document.getElementById('comparisonCardTitle').textContent = showIpas
-        ? 'Tabel Perbandingan Nilai — Tanpa IPAS (Acuan 2 Mapel)'
-        : 'Tabel Perbandingan Nilai';
+      document.getElementById('comparisonCardTitle').textContent =
+        'Tabel Perbandingan Nilai TO dan Nilai TKA Kota Bekasi';
 
       const tableWithoutIpasHtml = `
         <table>
@@ -1794,8 +1793,8 @@
             <tr>
               <th>Mata Pelajaran</th>
               <th class="col-green">Peserta</th>
-              <th>Event</th>
-              <th class="col-yellow">Acuan</th>
+              <th>Rata Rata Try Out</th>
+              <th class="col-yellow">TKA Kota Bekasi T.A 25/26</th>
             </tr>
           </thead>
           <tbody>
@@ -1833,8 +1832,8 @@
                 <tr>
                   <th>Mata Pelajaran</th>
                   <th class="col-green">Peserta</th>
-                  <th>Event</th>
-                  <th class="col-yellow">Acuan</th>
+                  <th>Rata Rata Try Out</th>
+                  <th class="col-yellow">TKA Kota Bekasi T.A 25/26</th>
                 </tr>
               </thead>
               <tbody>
@@ -1905,14 +1904,14 @@
             </div>
             <div class="subj-score">${fmt(s.score)} <span>/100</span></div>
             <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);">
-              <span>Rata-rata Event: <strong>${fmt(s.evAvg)}</strong></span>
-              <span>Acuan: <strong>${fmt(s.refAvg)}</strong></span>
+              <span>Rata Rata Try Out: <strong>${fmt(s.evAvg)}</strong></span>
+              <span>TKA Kota Bekasi T.A 25/26: <strong>${fmt(s.refAvg)}</strong></span>
             </div>
             <div class="progress-track">
               <div class="progress-fill" style="width:${pct}%;background:${s.color};"></div>
             </div>
             <div class="diff-row">
-              <span style="color:var(--text-muted);">Selisih vs Acuan (${fmt(s.refAvg)}):</span>
+              <span style="color:var(--text-muted);">Selisih vs TKA Kota Bekasi T.A 25/26 (${fmt(s.refAvg)}):</span>
               <span class="badge ${badgeCls}">${sign}${fmt(diff)} Poin</span>
             </div>
           </div>
@@ -1935,8 +1934,8 @@
             </div>
             <div class="subj-score">${fmt(ipasScore)} <span>/100</span></div>
             <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);">
-              <span>Rata-rata Event: <strong>${fmt(ipasEventAvg)}</strong></span>
-              <span>Acuan: <strong>Tidak Ada</strong></span>
+              <span>Rata Rata Try Out: <strong>${fmt(ipasEventAvg)}</strong></span>
+              <span>TKA Kota Bekasi T.A 25/26: <strong>Tidak Ada</strong></span>
             </div>
             <div class="progress-track">
               <div class="progress-fill" style="width:${ipasPct}%;background:#0f766e;"></div>
